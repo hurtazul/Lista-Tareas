@@ -10,5 +10,17 @@
         "texto": "Pagar la luz",
         "hecha": false,
         "tipo": "urgente"
+    },
+    {
+        "id": 1,
+        "texto": "Pasto 8",
+        "hecha": false,
+        "tipo": "normal"
+    },
+    {
+        "id": 3,
+        "texto": "Puesto 9",
+        "hecha": false,
+        "tipo": "urgente"
     }
 ]

@@ -9,17 +9,18 @@
     $mensaje = '';
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $accion = $_POST['acccion'] ?? '';
-
+        $accion = $_POST['accion'] ?? '';
+        // $mensaje = $accion;
         if ($accion === 'nueva') {
             $texto = trim($_POST['texto'] ?? '');
+            // $mensaje = "Entra en el Nueva";
             if ($texto === '') {
                 $mensaje = "Escribe el texto de la tarea";
             } else {
                 $nuevoId = 1;
                 foreach ($tareas as $tarea) {
                     if($tarea->getId() >= $nuevoId){
-                        $nuevoId = $tarea->getId + 1;
+                        $nuevoId = $tarea->getId() + 1;
                     }
                 }
                 if (isset($_POST['urgente'])) {
@@ -43,6 +44,11 @@
 </head>
 <body>
     <h1>Lista de Tareas</h1>
+
+    <?php if ($mensaje !== ''): ?>
+        <p><?= htmlspecialchars($mensaje) ?></p>
+    <?php endif; ?>
+
     <form method="post">
         <input type="hidden" name="accion" value="nueva">
         <input type="text" name="texto" placeholder="Nueva tarea">
