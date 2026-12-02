@@ -56,6 +56,29 @@
             $mensaje = 'Tarea borrada';
         }
     }
+
+    // Mejora 1: contadores y filtro
+    $pendientes = 0;
+    $hechas = 0;
+    foreach ($tareas as $tarea) {
+        if ($tarea->estaHecha()) {
+            $hechas++;
+        } else {
+            $pendientes++;
+        }
+    }
+
+    $filtro = $_GET['filtro'] ?? 'todas';
+    $visibles = [];
+    foreach ($tareas as $tarea) {
+        if ($filtro === 'pendientes' && $tarea->estaHecha()) {
+            continue;
+        }
+        if ($filtro === 'hechas' && !$tarea->estaHecha()) {
+            continue;
+        }
+        $visibles [] = $tarea;
+    }
 ?>
 
 <!DOCTYPE html>
@@ -85,8 +108,13 @@
         <label><input type="checkbox" name="urgente">Urgente</label>
         <button type="submit">Añadir</button>
     </form>
+    <p>
+        <a href="?filtro=todas">Todas (<?= count($tareas) ?>)</a>
+        <a href="?filtro=pendientes">Pendientes (<?= $pendientes ?>)</a>
+        <a href="?filtro=hechas">Hechas (<?= $hechas ?>)</a>
+    </p>
     <ul>
-        <?php foreach ($tareas as $tarea):?>
+        <?php foreach ($visibles as $tarea):?>
             <li>
                 <span class="<?= $tarea->estaHecha() ? 'hecha' : ''?> 
                     <?= $tarea->getTipo()  === 'urgente' ? 'urgente': ''?>">
