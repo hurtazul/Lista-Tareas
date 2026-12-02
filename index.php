@@ -4,8 +4,11 @@
     require_once 'src/TareaConFecha.php';
     require_once 'src/Almacen.php';
     require_once 'src/AlmacenJson.php';
+    require_once 'src/AlmacenCsv.php';
 
-    $almacen = new AlmacenJson('tareas.json');
+    // Mejora 3: para cambiar el almacen basta con cambiar esta linea
+    // $almacen = new AlmacenJson('tareas.json');
+    $almacen = new AlmacenCsv('tareas.csv');
     $tareas = $almacen->cargar();
     $mensaje = '';
 
