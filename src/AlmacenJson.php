@@ -24,6 +24,9 @@
             foreach ($datos as $fila) {
                 if($fila['tipo'] === 'urgente'){
                     $tareas[] = new TareaUrgente($fila['id'], $fila['texto'],$fila['hecha']);
+                // Mejora 2: las tareas con fecha
+                } elseif ($fila['tipo'] === 'fecha'){
+                    $tareas[] = new TareaConFecha($fila['id'], $fila['texto'], $fila['fechaLimite'], $fila['hecha']);
                 } else {
                     $tareas[] = new Tarea($fila['id'], $fila['texto'], $fila['hecha']);
                 }

@@ -22,5 +22,18 @@
         "texto": "Premio",
         "hecha": true,
         "tipo": "normal"
+    },
+    {
+        "id": 6,
+        "texto": "Premio",
+        "hecha": false,
+        "tipo": "fecha",
+        "fechaLimite": "2026-12-16"
+    },
+    {
+        "id": 7,
+        "texto": "Pasto 12",
+        "hecha": false,
+        "tipo": "urgente"
     }
 ]

@@ -1,6 +1,7 @@
 <?php
     require_once 'src/Tarea.php';
     require_once 'src/TareaUrgente.php';
+    require_once 'src/TareaConFecha.php';
     require_once 'src/Almacen.php';
     require_once 'src/AlmacenJson.php';
 
@@ -10,6 +11,7 @@
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $accion = $_POST['accion'] ?? '';
+        $fecha = $_POST['fecha'] ?? '';
        
         if ($accion === 'nueva') {
             $texto = trim($_POST['texto'] ?? '');
@@ -24,6 +26,9 @@
                 }
                 if (isset($_POST['urgente'])) {
                     $tareas [] = new TareaUrgente($nuevoId, $texto);
+                // Mejora 2: Definimos la Tarea Urgente
+                } elseif ($fecha !== ''){
+                    $tareas[] = new TareaConFecha($nuevoId, $texto, $fecha);
                 } else {
                     $tareas [] = new Tarea($nuevoId, $texto);
                 }
@@ -106,6 +111,7 @@
         <input type="hidden" name="accion" value="nueva">
         <input type="text" name="texto" placeholder="Nueva tarea">
         <label><input type="checkbox" name="urgente">Urgente</label>
+        <input type="date" name="fecha">
         <button type="submit">Añadir</button>
     </form>
     <p>
