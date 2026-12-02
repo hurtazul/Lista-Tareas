@@ -10,10 +10,9 @@
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $accion = $_POST['accion'] ?? '';
-        // $mensaje = $accion;
+       
         if ($accion === 'nueva') {
             $texto = trim($_POST['texto'] ?? '');
-            // $mensaje = "Entra en el Nueva";
             if ($texto === '') {
                 $mensaje = "Escribe el texto de la tarea";
             } else {
@@ -32,6 +31,30 @@
                 $mensaje = "Tarea añadida";
             }
         }
+
+        if ($accion === 'completar'){
+            $id = (int) $_POST['id'];
+            foreach ($tareas as $tarea){
+                if ($tarea->getId() === $id) {
+                    $tarea->marcarHecha();
+                }
+            }
+            $almacen->guardar($tareas);
+            $mensaje = 'Tarea completada';
+        }
+
+        if ($accion === 'borrar'){
+            $id = (int) $_POST['id'];
+            $restantes = [];
+            foreach ($tareas as $tarea) {
+                if ($tarea->getId() !== $id) {
+                    $restantes [] = $tarea;
+                }
+            }
+            $tareas = $restantes;
+            $almacen->guardar($tareas);
+            $mensaje = 'Tarea borrada';
+        }
     }
 ?>
 
@@ -40,6 +63,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; }
+        li { margin: .5rem 0; }
+        .hecha { text-decoration: line-through; color: gray; }
+        .urgente { color: #b00; font-weight: bold; }
+        form.inline { display: inline; }
+    </style>
     <title>Lista de Tareas</title>
 </head>
 <body>
@@ -58,7 +88,22 @@
     <ul>
         <?php foreach ($tareas as $tarea):?>
             <li>
-                <?= $tarea->getId() ?> - <?= htmlspecialchars($tarea->getEtiqueta()) ?> ( <?= $tarea->estaHecha() ? 'Hecha' : 'Pendiente' ?> )
+                <span class="<?= $tarea->estaHecha() ? 'hecha' : ''?> 
+                    <?= $tarea->getTipo()  === 'urgente' ? 'urgente': ''?>">
+                    <?= htmlspecialchars ($tarea->getEtiqueta()) ?>
+                </span>
+                <?php if (!$tarea->estaHecha()): ?>
+                    <form method="post" class="inline">
+                        <input type="hidden" name="accion" value="completar">
+                        <input type="hidden" name="id" value="<?= $tarea->getId() ?>">
+                        <button type="submit">Hecha</button>
+                    </form>
+                <?php endif; ?>
+                <form method="post" class="inline">
+                    <input type="hidden" name="accion" value="borrar">
+                    <input type="hidden" name="id" value="<?= $tarea->getId() ?>">
+                    <button type="submit">Borrar</button>
+                </form>
             </li>
         <?php endforeach; ?>
     </ul>

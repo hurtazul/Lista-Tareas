@@ -1,26 +1,26 @@
 [
     {
-        "id": 1,
-        "texto": "Comprar Pan",
-        "hecha": true,
-        "tipo": "normal"
-    },
-    {
         "id": 2,
         "texto": "Pagar la luz",
         "hecha": false,
         "tipo": "urgente"
     },
     {
-        "id": 1,
-        "texto": "Pasto 8",
-        "hecha": false,
-        "tipo": "normal"
-    },
-    {
         "id": 3,
         "texto": "Puesto 9",
         "hecha": false,
         "tipo": "urgente"
+    },
+    {
+        "id": 4,
+        "texto": "Pasto 8",
+        "hecha": true,
+        "tipo": "normal"
+    },
+    {
+        "id": 5,
+        "texto": "Premio",
+        "hecha": true,
+        "tipo": "normal"
     }
 ]
